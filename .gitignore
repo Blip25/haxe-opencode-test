@@ -1,0 +1,15 @@
+# Lime/OpenFL build output
+export/
+bin/
+
+# haxelib local
+.haxelib/
+
+# Neko / compilation artifacts
+*.n
+*.ndll
+dump/
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="Haxe OpenCode Test" package="haxe.opencode.test" version="0.0.1" company="Blip25" />
+	<app main="Main" file="HaxeOpenCodeTest" path="export" />
+	<window width="640" height="480" fps="60" background="#000000" resizable="true" />
+	<source path="source" />
+	<haxelib name="flixel" />
+</project>
