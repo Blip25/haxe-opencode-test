@@ -21,6 +21,10 @@ class PlayState extends FlxState
 	var amol:FlxSprite;
 	var piso:FlxSprite;
 	
+	// Contador de FPS
+	var fpsFrames:Int;
+	var fpsTime:Float;
+
 	// Estas cajitas guardan los textos que se ven en pantalla
 	var fps:FlxText;
 	var texto:FlxText;
@@ -65,6 +69,10 @@ class PlayState extends FlxState
 
 		fps = new FlxText(10, 10, 200, "FPS: 0", 14);
 		add(fps);
+
+		// Contador de FPS (medidor hecho a mano)
+		fpsFrames = 0; // cuántos frames pasaron en el último segundo
+		fpsTime = 0; // cuántos segundos acumulamos
 	}
 
 	// ── UPDATE: se ejecuta 60 veces por segundo ──
@@ -72,6 +80,17 @@ class PlayState extends FlxState
 	override public function update(elapsed:Float)
 	{
 		super.update(elapsed);
+
+		// ── CONTADOR DE FPS ────────────────────────────
+		fpsFrames = fpsFrames + 1; // suma 1 al contador de frames
+		fpsTime = fpsTime + elapsed; // acumula el tiempo (elapsed = segundos desde el frame anterior)
+
+		if (fpsTime >= 1) // SI ya pasó 1 segundo...
+		{
+			fps.text = "FPS: " + fpsFrames; // muestra cuántos frames hubo
+			fpsFrames = 0; // reinicia el contador
+			fpsTime = 0; // reinicia el reloj
+		}
 
 		// ── IF / ELSE ──────────────────────────────────
 		// "SI se acaba de pulsar ARRIBA, haz esto:"
