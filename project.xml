@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project>
 	<meta title="Haxe OpenCode Test" package="haxe.opencode.test" version="0.0.1" company="Blip25" />
-	<app main="Main" file="HaxeOpenCodeTest" path="export" />
-	<window width="640" height="480" fps="60" background="#000000" resizable="true" />
+	<app main="Main" file="Haxe IA test Plataformas porno" path="export" />
+	<window width="640" height="480" fps="60" background="#762626" resizable="true" />
+	<assets path="assets" />
 	<source path="source" />
 	<haxelib name="flixel" />
 </project>
