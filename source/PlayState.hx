@@ -17,10 +17,12 @@ class PlayState extends FlxState
 	var vecesPulsadas:Int = 0; // cajita de número (empieza en 0)
 
     // Aqui van los sprites que estan en pantalla, como el personaje, enemigos, etc.
+	var bg:FlxSprite;
 	var amol:FlxSprite;
 	var piso:FlxSprite;
 	
 	// Estas cajitas guardan los textos que se ven en pantalla
+	var fps:FlxText;
 	var texto:FlxText;
 	var texto2:FlxText;
 	var pista:FlxText;
@@ -30,19 +32,24 @@ class PlayState extends FlxState
 	{
 		super.create();
 
-		piso = new FlxSprite(0, 400);
-		piso.scale.set(3.5, 3.5);
+		bg = new FlxSprite(200, 140);
+		bg.scale.set(3.5, 3);
+		bg.loadGraphic("assets/stageback.png");
+		add(bg);
+		
+		piso = new FlxSprite(250, 450);
+		piso.scale.set(15, 3.5);
 		piso.loadGraphic("assets/floor-test.png");
 		add(piso);
 
-		amol = new FlxSprite(400, 367);
+		amol = new FlxSprite(250, 367);
 		amol.scale.set(2.3, 2.3);
 		amol.loadGraphic("assets/amol-test.png");
 		add(amol);
 
 		texto = new FlxText(0, 0, FlxG.width, mensaje, 28);
 		texto.alignment = CENTER;
-		texto.y = FlxG.height / 3;
+		texto.y = FlxG.height / 8;
 		add(texto);
 
 		texto2 = new FlxText(0, 0, FlxG.width, mensajenegro, 28);
@@ -55,6 +62,9 @@ class PlayState extends FlxState
 		pista.y = FlxG.height / 2;
 		pista.color = FlxColor.GRAY;
 		add(pista);
+
+		fps = new FlxText(10, 10, 200, "FPS: 0", 14);
+		add(fps);
 	}
 
 	// ── UPDATE: se ejecuta 60 veces por segundo ──
@@ -84,6 +94,20 @@ class PlayState extends FlxState
 				texto.color = FlxColor.RED;
 			}
 		}
-		// ELSE (sino): aquí iría lo que pasa si NO se pulsa ARRIBA
+
+		if (FlxG.keys.justPressed.LEFT)
+		{
+			amol.velocity.x = -600;
+			amol.flipX = false;
+		}
+		else if (FlxG.keys.justPressed.RIGHT)
+		{
+			amol.velocity.x = 600;
+			amol.flipX = true;
+		}
+		else
+		{
+			amol.velocity.x = 0;
+		}
 	}
 }
